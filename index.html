@@ -1,1 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS | YouTube Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#eaf2ff;font-family:Arial,sans-serif}
+header{padding:24px 7%;border-bottom:1px solid #1d2b42}
+.logo{font-size:26px;font-weight:bold;letter-spacing:5px;color:#42d9ff}
+.sub{color:#8193ac;font-size:12px;letter-spacing:2px;margin-top:7px}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+h1{font-size:32px;margin-bottom:8px}
+p{color:#91a4bd}
+.panel{background:#101a2b;border:1px solid #263a57;border-radius:14px;padding:24px;margin-top:25px}
+label{display:block;color:#a8bdd7;margin:15px 0 8px}
+input,select{width:100%;padding:14px;background:#091322;border:1px solid #304762;border-radius:8px;color:white;font-size:15px}
+button{background:#16b9e8;color:#06111c;border:0;border-radius:8px;padding:14px 22px;font-weight:bold;cursor:pointer;margin-top:20px}
+button:hover{background:#65ddff}
+.status{color:#55e6a5;font-size:13px;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
+.card{background:#101a2b;border:1px solid #263a57;padding:20px;border-radius:12px}
+.card strong{display:block;font-size:25px;color:#42d9ff;margin-bottom:8px}
+footer{text-align:center;color:#64758c;padding:35px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">J.A.R.V.I.S.</div>
+ <div class="sub">YOUTUBE INTELLIGENCE SYSTEM</div>
+</header>
+<main>
+ <h1>Centro de inteligencia</h1>
+ <p>Investigación de tendencias y oportunidades de YouTube.</p>
 
+ <div class="grid">
+  <div class="card"><strong>01</strong>Explorar tendencias</div>
+  <div class="card"><strong>02</strong>Descubrir canales</div>
+  <div class="card"><strong>03</strong>Analizar oportunidades</div>
+ </div>
+
+ <section class="panel">
+  <h2>Investigación de YouTube</h2>
+  <label for="tema">¿Qué tema quieres investigar?</label>
+  <input id="tema" placeholder="Ej. inteligencia artificial, videojuegos...">
+
+  <label for="pais">Región</label>
+  <select id="pais">
+   <option value="ES">España</option>
+   <option value="US">Estados Unidos</option>
+   <option value="GB">Reino Unido</option>
+   <option value="MX">México</option>
+   <option value="FR">Francia</option>
+   <option value="DE">Alemania</option>
+  </select>
+
+  <button onclick="investigar()">INICIAR INVESTIGACIÓN</button>
+  <div class="status" id="estado">● Sistema preparado. Esperando instrucciones.</div>
+ </section>
+</main>
+<footer>JARVIS YOUTUBE INTELLIGENCE · VERSIÓN 1.0</footer>
+<script>
+function investigar(){
+ const tema=document.getElementById("tema").value.trim();
+ const estado=document.getElementById("estado");
+ if(tema.length<2){
+  estado.textContent="Introduce un tema para investigar.";
+  return;
+ }
+ estado.textContent="Interfaz preparada. La conexión de búsqueda se configurará en el siguiente paso.";
+}
+</script>
+</body>
+</html>
