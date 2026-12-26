@@ -57,18 +57,84 @@ footer{text-align:center;color:#64758c;padding:35px;font-size:12px}
 
   <button onclick="investigar()">INICIAR INVESTIGACIÓN</button>
   <div class="status" id="estado">● Sistema preparado. Esperando instrucciones.</div>
+  <label for="token">Clave privada de JARVIS</label>
+<input id="token" type="password" placeholder="Introduce tu clave privada">
+  <div id="resultados" class="panel">
+  Aquí aparecerán los resultados de YouTube.
+</div>
  </section>
 </main>
 <footer>JARVIS YOUTUBE INTELLIGENCE · VERSIÓN 1.0</footer>
 <script>
-function investigar(){
- const tema=document.getElementById("tema").value.trim();
- const estado=document.getElementById("estado");
- if(tema.length<2){
-  estado.textContent="Introduce un tema para investigar.";
-  return;
+async function investigar(){
+ const tema = document.getElementById("tema").value.trim();
+ const token = document.getElementById("token").value.trim();
+ const pais = document.getElementById("pais").value;
+ const estado = document.getElementById("estado");
+ const resultados = document.getElementById("resultados");
+
+ if(tema.length < 2){
+   estado.textContent = "Introduce un tema válido.";
+   return;
  }
- estado.textContent="Interfaz preparada. La conexión de búsqueda se configurará en el siguiente paso.";
+
+ if(!token){
+   estado.textContent = "Introduce tu clave privada.";
+   return;
+ }
+
+ estado.textContent = "JARVIS está investigando...";
+ resultados.replaceChildren();
+
+ try {
+   const url = "https://jarvis-youtube-api.barrosodani09.workers.dev/search?q="
+     + encodeURIComponent(tema)
+     + "&region=" + encodeURIComponent(pais);
+
+   const respuesta = await fetch(url, {
+     headers: {
+       "X-Jarvis-Token": token
+     }
+   });
+
+   const datos = await respuesta.json();
+
+   if(!respuesta.ok){
+     throw new Error(datos.error || "Error de conexión");
+   }
+
+   estado.textContent = "Investigación completada: " + datos.results + " vídeos.";
+
+   datos.videos.forEach(video => {
+     const tarjeta = document.createElement("div");
+     tarjeta.className = "card";
+
+     const titulo = document.createElement("h3");
+     titulo.textContent = video.title;
+
+     const canal = document.createElement("p");
+     canal.textContent = "Canal: " + (video.channel || "Desconocido");
+
+     const visitas = document.createElement("p");
+     visitas.textContent = "Visualizaciones: " + video.views.toLocaleString("es-ES");
+
+     const enlace = document.createElement("a");
+     enlace.href = video.url;
+     enlace.target = "_blank";
+     enlace.rel = "noopener noreferrer";
+     enlace.textContent = "Ver vídeo";
+
+     tarjeta.append(titulo, canal, visitas, enlace);
+     resultados.appendChild(tarjeta);
+   });
+
+   if(datos.videos.length === 0){
+     resultados.textContent = "No se encontraron vídeos.";
+   }
+
+ } catch(error) {
+   estado.textContent = "Error: " + error.message;
+ }
 }
 </script>
 </body>
